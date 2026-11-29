@@ -45,6 +45,7 @@
          (tool-bar-mode -1)
          (tab-bar-mode -1)))
 (menu-bar-mode -1)
+(setq default-frame-alist '((undecorated . t)))
 (setq inhibit-startup-screen t)
 
 ;;; early-init.el ends here
