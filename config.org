@@ -470,7 +470,7 @@ Configures the all-important Emacs dashboard that shows up on startup.
   (defvar kudu/dashboard-tools
     '(("Email"    "m" mu4e)
       ("Elfeed"   "e" elfeed)
-      ("Dired"    "f" dired)
+      ("Calendar" "c" org-timegrid-week)
       ("Scratch"  "s" scratch-buffer)
       ("Notes"    "n" vulpea-find)
       ("Agent"    "p" agent-shell)))
@@ -942,6 +942,30 @@ The number of lines is read from `#+lettrine-lines: N`, defaulting to 6."
   :vc (:url "https://github.com/yibie/org-table-widget")
   :demand t
   :hook (org-mode . org-table-widget-mode))
+#+end_src
+
+*** Org-mode calendar integration
+
+We can use org-mode and org-mode's /agenda/ to manage our calendar, and
+use ~org-timegrid~ to visualize it in a classic block-calendar style.
+
+#+begin_src emacs-lisp :tangle yes
+(use-package org-caldav
+  :after org-timegrid
+  :config
+  ;; (setq org-caldav-url "https://example.com/caldav")
+  (setq org-caldav-calendar-id "default"
+        org-caldav-inbox org-timegrid-org-capture-file
+        org-caldav-files org-agenda-files
+        org-caldav-sync-direction 'cal->org))
+
+(use-package org-timegrid
+  :commands (org-timegrid-week)
+  :config
+  (setq org-timegrid-org-capture-file "~/Documents/Papers/calendar.org"
+        org-caldav-inbox org-timegrid-org-capture-file)
+  (add-to-list 'org-agenda-files org-timegrid-org-capture-file))
+
 #+end_src
 
 *** Org-roam
