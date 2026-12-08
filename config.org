@@ -796,20 +796,35 @@ Configures Org-mode to make it more attractive and usable.
                  t))))
           (buffer-string)))))
 
+  (defun kudu/zh-simplified-only-p (c)
+    "Non-nil if C is in GB2312 (simplified) but not in Big5 (traditional)."
+    (and (encode-char c 'chinese-gb2312)
+         (not (encode-char c 'chinese-big5-1))
+         (not (encode-char c 'chinese-big5-2))))
+
+  (defun kudu/zh--tag-run (str)
+    "Wrap simplified-only characters in STR with \\zhs{}."
+    (mapconcat
+     (lambda (c)
+       (if (kudu/zh-simplified-only-p c)
+           (format "\\zhs{%c}" c)
+         (char-to-string c)))
+     str ""))
+
   (defun kudu/org-latex-chinese (text backend _info)
-    "Wrap runs of Chinese characters in \\zh{} for LaTeX export."
-    (when (org-export-derived-backend-p backend 'latex)
+    "Wrap runs of Chinese in \\zh{}, tagging simplified-only characters with \\zhs{}."
+    (if (not (org-export-derived-backend-p backend 'latex))
+        text
       (with-temp-buffer
         (insert text)
         (goto-char (point-min))
-        ;; Add more characters/ranges here if your text requires them.
-        (let ((chinese-re "[一-龥々〆〇ヶ]+"))
-          (while (re-search-forward chinese-re nil t)
-            (let ((match (match-string-no-properties 0)))
-              (replace-match
-               (format "\\zh{%s}" match)
-               t
-               t))))
+        (while (re-search-forward "[一-龥々〆〇ヶ]+" nil t)
+          (let ((beg (match-beginning 0))
+                (str (match-string-no-properties 0)))
+            (unless (save-excursion
+                      (goto-char beg)
+                      (looking-back "\\\\zh{" (max (point-min) (- beg 4))))
+              (replace-match (format "\\zh{%s}" (kudu/zh--tag-run str)) t t))))
         (buffer-string))))
 
   (add-hook 'org-export-filter-plain-text-functions
