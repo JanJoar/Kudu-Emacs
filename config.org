@@ -912,7 +912,7 @@ The number of lines is read from `#+lettrine-lines: N`, defaulting to 6."
   (org-modern--table nil)
   (org-modern-tag nil))
 
-(setq org-export-with-email t)
+(setq org-export-with-email nil)
 (setq org-export-with-smart-quotes t)
 (setq org-export-with-section-numbers nil)
 (setq org-export-with-statistics-cookies nil)
