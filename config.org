@@ -1930,14 +1930,11 @@ recipient (public) keys to whatever location you want to use.
 
 #+begin_src emacs-lisp :tangle yes
 (use-package age
-  :defer 5
   :custom
   (age-program "rage")
-  (age-default-identity "~/.config/age/key.txt")
-  (age-default-recipient
-   '("~/.ssh/age_yubikey.pub"
-     "~/.ssh/age_backup.pub"))
-  :config
+  (age-default-identity (directory-files "~/.ssh/private/" t "[^.]"))
+  (age-default-recipient (directory-files "~/.ssh/public/" t "[^.]"))
+  :init
   (age-file-enable))
 #+end_src
 
