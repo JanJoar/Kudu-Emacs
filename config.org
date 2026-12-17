@@ -1203,6 +1203,34 @@ brackets or parentheses.
 (electric-pair-mode t)
 #+end_src
 
+** Compilations
+
+Emacs has a powerful tool in the ~M-x compile~ and ~recompile~ commands
+and corresponding buffer. It need to be used for compiling things
+specifically, but is useful for anything that requires periodically
+re-running a shell command.
+
+Here we add create a simple function for automatically triggering a
+desktop notification whenever a compilation is finished.
+
+#+begin_src emacs-lisp :tangle yes
+(defun kudu/notify-on-compilation-finish (buffer status)
+  "Send a desktop notification when compilation in BUFFER finishes with STATUS."
+  (let ((status (string-trim status)))
+    (condition-case err
+        (notifications-notify
+         :title (if (string-prefix-p "finished" status)
+                    "Compilation finished"
+                  "Compilation failed")
+         :body (format "%s: %s" (buffer-name buffer) status)
+         :app-name "Emacs"
+         :urgency (if (string-prefix-p "finished" status) 'normal 'critical)
+         :timeout 5000)
+      (error (message "kudu/notify-on-compilation-finish: %S" err)))))
+
+(add-hook 'compilation-finish-functions #'kudu/notify-on-compilation-finish)
+#+end_src
+
 ** File management
 
 Dired is Emacs' built in text-based file manager. It's however pretty
