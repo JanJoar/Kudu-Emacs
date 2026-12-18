@@ -1548,6 +1548,28 @@ English. If it is an English word, give a traditional Chinese
          ("M-ä" . mc/mark-previous-like-this)))
 #+end_src
 
+*** TRAMP
+
+TRAMP is a system for managing remote files and/or containers in other
+environments through an Emacs instance running on your local machine.
+It can lag slightly on slow connections however, so these settings
+make sure that it works well even under suboptimal conditions.
+
+#+begin_src emacs-lisp :tangle yes
+(use-package tramp
+  :config
+  (setq remote-file-name-inhibit-locks t
+        tramp-use-scp-direct-remote-copying t
+        vc-handled-backends '(Git))
+  (connection-local-set-profile-variables
+   'remote-direct-async-process
+   '((tramp-direct-async-process . t)))
+
+  (connection-local-set-profiles
+   '(:application tramp)
+   'remote-direct-async-process))
+#+end_src
+
 ** Window management
 
 #+begin_src emacs-lisp :tangle yes
