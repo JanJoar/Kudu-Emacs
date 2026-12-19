@@ -1038,13 +1038,13 @@ bibliography management tool.
   (vulpea-ui-fast-parse t))
 
 (use-package citar-vulpea
-  :commands
-  (vulpea-find)
+  :after vulpea
+  :demand t
   :custom
   (citar-vulpea-note-title-template "${title}")
   :config
   (citar-vulpea-mode 1)
-  :init
+  :preface
   (defun kudu/citar-vulpea-dwim-no-tag ()
   "Smart action for current bibliographic note, without adding the bib tag.
 If the current note has references, open citar for those entries.
