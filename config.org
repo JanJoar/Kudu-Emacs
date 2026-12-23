@@ -1771,6 +1771,8 @@ directory and a local SMTP server to send the mail.
   (mu4e-compose-mode-hook . mail-signature)
   (mu4e-view-mode-hook . olivetti-mode)
   :bind (("C-c s" . mml-secure-sign))
+  :init
+  (setq mu4e-modeline-support nil)
   :config
   
   (defalias 'email #'mu4e "Defines an email command to run mu4e.")
@@ -1924,10 +1926,11 @@ and adds a nice mode-line decoration to remind you.
 
 (use-package mu4e-alert
   :after mu4e
+  :demand t
   :config
   (mu4e-alert-set-default-style 'libnotify)
   (mu4e-alert-enable-notifications)
-  (setq mu4e-alert-enable-mode-line-display 1))
+  (mu4e-alert-enable-mode-line-display))
 #+end_src
 
 Allows you to write nicely formatted HTML emails using org-mode to fit
