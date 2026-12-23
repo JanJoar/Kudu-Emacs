@@ -346,7 +346,7 @@ EXWM.
 (setq display-time-default-load-average nil)
 (setq display-time-24hr-format t)
 
-(display-time-mode)
+(display-time-mode -1)
 #+end_src
 
 When prose for publication the traditional centred appearance of
