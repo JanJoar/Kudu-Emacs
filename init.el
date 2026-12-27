@@ -36,7 +36,7 @@
 
 (setq package-native-compile t)
 
-(package-initialize)
+(unless (bound-and-true-p package--activated) (package-initialize))
 
 (if (file-newer-than-file-p (expand-file-name "~/.emacs.d/config.org") ;; The main configuration file, running commands, setting keybinds, and configuring packages.
                             (expand-file-name "~/.emacs.d/config.el"))
