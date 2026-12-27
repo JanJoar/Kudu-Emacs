@@ -404,6 +404,10 @@ Adds little icons for completion frameworks.
   (add-to-list 'corfu-margin-formatters #'kind-icon-margin-formatter)
   (unless (display-graphic-p)
     (setq kind-icon-use-icons nil)))
+
+(use-package all-the-icons
+  :commands
+  (all-the-icons-material))
 #+end_src
 
 Emacs is a wonderful alternative to a terminal, encompassing [[https://www.masteringemacs.org/article/running-shells-in-emacs-overview][many of
