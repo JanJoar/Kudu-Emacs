@@ -619,8 +619,9 @@ Shows those completion results that are hopefully most useful, both in the minib
 #+begin_src emacs-lisp :tangle yes
 (use-package prescient
   :after vertico
+  :demand t
   :config
-  (setq prescient-persist-mode t)
+  (prescient-persist-mode 1)
   (setq prescient-history-length 5)
   (setq prescient-sort-full-matches-first t))
 
@@ -739,6 +740,7 @@ Tangentially related is Flycheck, providing in-buffer syntax checking.
 #+begin_src emacs-lisp :tangle yes
 (use-package flycheck
   :after cape
+  :demand t
   :config
   (setq tooltip-delay 0.5)
   (setq flycheck-global-modes '(not lisp-interaction-mode))
@@ -1029,8 +1031,9 @@ bibliography management tool.
 
 (use-package consult-vulpea
   :after vulpea
-  :custom
-  (consult-vulpea-mode +1))
+  :demand t
+  :config
+  (consult-vulpea-mode 1))
 
 (use-package vulpea-ui
   :after vulpea
@@ -1329,10 +1332,12 @@ default, so it is defined here.
 
 (use-package magit-todos
   :after magit
+  :demant t
   :config (magit-todos-mode 1))
 
 (use-package magit-delta
   :after magit
+  :demand t
   :config (magit-delta-mode t))
 
 (use-package forge
@@ -1950,6 +1955,7 @@ in with the rest of society.
 
 (use-package org-msg
   :after mu4e
+  :demant t
   :bind (:map org-msg-edit-mode-map
          ("M-q" . unfill-paragraph))
   :config
