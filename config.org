@@ -1330,7 +1330,7 @@ default, so it is defined here.
 
 (use-package magit-todos
   :after magit
-  :demant t
+  :demand t
   :config (magit-todos-mode 1))
 
 (use-package magit-delta
@@ -1953,7 +1953,7 @@ in with the rest of society.
 
 (use-package org-msg
   :after mu4e
-  :demant t
+  :demand t
   :bind (:map org-msg-edit-mode-map
          ("M-q" . unfill-paragraph))
   :config
