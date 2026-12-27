@@ -1333,11 +1333,6 @@ default, so it is defined here.
   :demand t
   :config (magit-todos-mode 1))
 
-(use-package magit-delta
-  :after magit
-  :demand t
-  :config (magit-delta-mode t))
-
 (use-package forge
   :after magit
   :hook (magit-status-mode-hook . forge-pull))
