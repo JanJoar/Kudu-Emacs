@@ -597,8 +597,7 @@ Uses ~vertico~ to show minibuffer completion, and ~marginalia~ and ~orderless~ t
  
 #+begin_src emacs-lisp :tangle yes
 (use-package vertico
-  :init
-  (vertico-mode)
+  :hook (after-init . vertico-mode)
   :config
   (setq vertico-count 10)
   (vertico-indexed-mode)
@@ -622,8 +621,6 @@ Shows those completion results that are hopefully most useful, both in the minib
 
 #+begin_src emacs-lisp :tangle yes
 (use-package prescient
-  :after vertico
-  :demand t
   :config
   (prescient-persist-mode 1)
   (setq prescient-history-length 5
