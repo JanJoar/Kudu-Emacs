@@ -945,7 +945,7 @@ The number of lines is read from `#+lettrine-lines: N`, defaulting to 6."
 (defun org-title-to-buffer-name ()
   "Rename file-visiting Org buffers to their #+TITLE."
   (interactive)
-  (when-let ((title (and buffer-file-name
+  (when-let* ((title (and buffer-file-name
                          (org-get-title))))
     (rename-buffer title t)))
 
@@ -1672,7 +1672,7 @@ extend outside the ~eww~ window.
   (defun elfeed-show-rename-to-title (&rest _)
   "Rename the elfeed-show buffer to the current entry's title."
   (interactive)
-  (when-let ((entry (and (derived-mode-p 'elfeed-show-mode)
+  (when-let* ((entry (and (derived-mode-p 'elfeed-show-mode)
                          elfeed-show-entry))
              (title (elfeed-entry-title entry)))
     (rename-buffer title t)))
@@ -1914,7 +1914,7 @@ directory and a local SMTP server to send the mail.
 
   (defun kudu/mu4e-main-clean-version ()
     "Remove the '- mu for emacs version' text from the mu4e main view."
-    (when-let ((buf (get-buffer mu4e-main-buffer-name)))
+    (when-let* ((buf (get-buffer mu4e-main-buffer-name)))
       (with-current-buffer buf
         (setq buffer-read-only nil)
         (save-excursion
