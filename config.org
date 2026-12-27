@@ -1240,39 +1240,49 @@ make it a formidable tool accessible directly within Emacs. Take that
 ~n³~ and midnight commander!
 
 #+begin_src emacs-lisp :tangle yes
+(use-package dired
+  :ensure nil
+  :custom
+  (dired-kill-when-opening-new-dired-buffer t)
+  (dired-listing-switches "-aBhlDt  --group-directories-first")
+  (dired-omit-files "\\(?:\\`[.]?#\\|\\`[.][.]?\\'\\|\\`[.]\\(?:[.]\\|[^.]\\).*\\)")
+  (dired-dwim-target t)
+  :config
+  (add-hook 'dired-mode-hook 'toggle-truncate-lines)
+  (add-hook 'dired-mode-hook 'display-line-numbers-mode)
+  (add-hook 'dired-mode-hook #'dired-omit-mode))
+
+(use-package wdired
+  :after dired
+  :demand t
+  :custom
+  (wdired-allow-to-change-permissions t))
+
 (use-package dired-open-with
   :after dired
   :commands (dired-open-with-find-file)
   :preface
   (defun dired-open-with-find-file (orig-fun &optional other-window)
-  "Run dired-open-with if the file is a PDF, image, or video."
-  (let ((file (dired-get-filename)))
-    (if (and file
-             (or (string-match "\\.pdf\\'" file)
-                 (string-match "\\.png\\'" file)
-                 (string-match "\\.jpg\\'" file)
-                 (string-match "\\.jpeg\\'" file)
-                 (string-match "\\.mkv\\'" file)
-                 (string-match "\\.mp4\\'" file)
-                 (string-match "\\.avi\\'" file)
-                 (string-match "\\.oga\\'" file)
-                 (string-match "\\.xlsx\\'" file)
-                 (string-match "\\.pptx\\'" file)
-                 (string-match "\\.opd\\'" file)
-                 (string-match "\\.docx\\'" file)))
-        (dired-open-with)
-      (funcall orig-fun))))  ;; Call the original function for other file types.
+    "Run dired-open-with if the file is a PDF, image, or video."
+    (let ((file (dired-get-filename)))
+      (if (and file
+               (or (string-match "\\.pdf\\'" file)
+                   (string-match "\\.png\\'" file)
+                   (string-match "\\.jpg\\'" file)
+                   (string-match "\\.jpeg\\'" file)
+                   (string-match "\\.mkv\\'" file)
+                   (string-match "\\.mp4\\'" file)
+                   (string-match "\\.avi\\'" file)
+                   (string-match "\\.oga\\'" file)
+                   (string-match "\\.xlsx\\'" file)
+                   (string-match "\\.pptx\\'" file)
+                   (string-match "\\.opd\\'" file)
+                   (string-match "\\.docx\\'" file)))
+          (dired-open-with)
+        (funcall orig-fun))))  ;; Call the original function for other file types.
   (advice-add 'dired-find-file :around 'dired-open-with-find-file))
 
-(setf dired-kill-when-opening-new-dired-buffer t)
-(setq dired-listing-switches "-aBhlDt  --group-directories-first")
-(setq dired-omit-files
-      "\\(?:\\`[.]?#\\|\\`[.][.]?\\'\\|\\`[.]\\(?:[.]\\|[^.]\\).*\\)")
 (defalias 'eaf-open-in-file-manager #'dired)
-
-(add-hook 'dired-mode-hook 'toggle-truncate-lines)
-(add-hook 'dired-mode-hook 'display-line-numbers-mode)
-(add-hook 'dired-mode-hook #'dired-omit-mode)
 
 (setq delete-by-moving-to-trash t)
 
