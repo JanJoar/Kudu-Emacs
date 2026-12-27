@@ -34,6 +34,8 @@
 (unless (assoc-default "nongnu" package-archives)
   (add-to-list 'package-archives '("nongnu" . "https://elpa.nongnu.org/nongnu/") t))
 
+(setq package-native-compile t)
+
 (package-initialize)
 
 (if (file-newer-than-file-p (expand-file-name "~/.emacs.d/config.org") ;; The main configuration file, running commands, setting keybinds, and configuring packages.
