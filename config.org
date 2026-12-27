@@ -757,7 +757,6 @@ Configures Org-mode to make it more attractive and usable.
 (setq tab-always-indent 'complete)
 
 (use-package org
-  :defer 18
   :custom
   (org-directory "~/Documents/Notes/roam/")
   :config
@@ -958,7 +957,6 @@ The number of lines is read from `#+lettrine-lines: N`, defaulting to 6."
 
 (use-package org-table-widget
   :vc (:url "https://github.com/yibie/org-table-widget")
-  :demand t
   :hook (org-mode . org-table-widget-mode))
 #+end_src
 
