@@ -1101,7 +1101,7 @@ buffer from a ~bibtex~ entry.
      :symbol (all-the-icons-material
               "book"
               :face 'all-the-icons-blue
-              :height 1)
+              :height 0.9)
      :function #'citar-has-notes
      :padding "  "
      :tag "has:notes"))
@@ -1111,7 +1111,7 @@ buffer from a ~bibtex~ entry.
      :symbol (all-the-icons-octicon
               "link"
               :face 'all-the-icons-orange
-              :height 1)
+              :height 0.9)
      :function #'citar-has-links
      :padding "  "
      :tag "has:links"))
@@ -1121,7 +1121,7 @@ buffer from a ~bibtex~ entry.
      :symbol (all-the-icons-faicon
               "file"
               :face 'all-the-icons-green
-              :height 1)
+              :height 0.8)
      :function #'citar-has-files
      :padding "  "
      :tag "has:files"))
