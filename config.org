@@ -1342,6 +1342,10 @@ or /Github/).
   :demand t
   :config (magit-todos-mode 1))
 
+(use-package hl-todo
+  :hook after-init
+  :config (global-hl-todo-mode))
+
 (use-package forge
   :after magit
   :hook (magit-status-mode-hook . forge-pull))
