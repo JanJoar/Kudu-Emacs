@@ -1086,6 +1086,9 @@ buffer from a ~bibtex~ entry.
 (use-package citar
   :commands
   (org-cite-insert)
+  :hook
+  (LaTeX-mode . citar-capf-setup)
+  (org-mode . citar-capf-setup)
   :custom
   (citar-bibliography (car (list org-cite-global-bibliography)))
   (org-cite-insert-processor 'citar)
