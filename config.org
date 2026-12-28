@@ -1314,9 +1314,16 @@ evince or zathura) using the above ~openwith~ package.
   
 ** Version Control
 
-Magit is wonderful, and one of the killer apps that makes Emacs a
-system than other editors or IDEs. However it is not installed by
-default, so it is defined here.
+Magit is a wonderful system for interacting with the ~git~ version
+control software, and one of the killer apps that convinces people to
+start using Emacs. It is not installed by default, so it is defined
+here.
+
+It can be made to automatically authenticate through passwords via the
+sources in the ~auth-sources~ file that is configured later, and the
+~magit-todos~ and ~forge~ packages extend the magit buffer to display TODO
+messages and information about the remote git forge (such as /Codeberg/
+or /Github/).
 
 #+begin_src emacs-lisp :tangle yes
 (use-package magit
