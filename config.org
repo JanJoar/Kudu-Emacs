@@ -1084,6 +1084,7 @@ buffer from a ~bibtex~ entry.
 
 #+begin_src emacs-lisp :tangle yes
 (use-package citar
+  :bind (("C-c b" . org-cite-insert))
   :commands
   (org-cite-insert)
   :hook
