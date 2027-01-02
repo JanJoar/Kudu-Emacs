@@ -1133,7 +1133,12 @@ buffer from a ~bibtex~ entry.
   (setq citar-indicators
         (list citar-indicator-files-icons
               citar-indicator-notes-icons
-              citar-indicator-links-icons)))
+              citar-indicator-links-icons))
+
+  (setq citar-file-open-functions
+        '(("html" . citar-file-open-external)
+          ("pdf" . citar-file-open-external)
+          (t . find-file))))
 #+end_src
 
 ** Markdown
